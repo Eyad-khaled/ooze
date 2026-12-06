@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOZE Smash Burgers</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffc21a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, greasy, confident; short lines, no fluff.
+   IDEA: the page is a burger being taken apart and put back together; scroll is your hands.
+   PICTURE: one big illustrated smash burger that explodes into its layers while pinned, then reappears as the menu's cast.
+   COLOUR and TYPE: mustard #ffc21a ground, ketchup #e3261b, char brown #2b1407, bun #e8a04a, pickle #6b9a2e; Bowlby One for shouting, Archivo for reading.
+   LAYOUT: full-bleed colour bands, each owning one motion: drop-in, explode, marquee, word fill, horizontal menu, zoom finale. */
+:root{--mus:#ffc21a;--ket:#e3261b;--char:#2b1407;--bun:#e8a04a;--pick:#6b9a2e;--paper:#fff8e7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--mus);color:var(--char);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:.92;margin:0;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ket);outline-offset:4px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--char);color:var(--mus);font:700 17px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.mask{display:inline-block;overflow:hidden;vertical-align:bottom}
+.mask>span{display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.loader{position:fixed;inset:0;z-index:100;background:var(--char);color:var(--mus);display:grid;place-items:center;text-align:center}
+.loader .n{font:400 clamp(90px,22vw,260px)/.9 "Bowlby One",sans-serif;font-variant-numeric:tabular-nums}
+.loader p{margin:8px 0 0;font-weight:500;color:#f7d98a}
+.js-off .loader{display:none}
+</style>
+<div class="loader" id="loader" aria-hidden="true"><div><div class="n" id="count">0</div><p>Heating the plate to 260°C</p></div></div>
+
+<style>
+.cursor{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ket);pointer-events:none;z-index:90;mix-blend-mode:multiply;transition:width .25s,height .25s,margin .25s,opacity .3s;display:none;opacity:0}
+.cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+@media (hover:hover) and (pointer:fine){.cursor{display:block}}
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:16px;padding:14px max(4vw,16px);pointer-events:none}
+.nav>*{pointer-events:auto;background:var(--char);color:var(--mus);border-radius:999px}
+.nav .logo{padding:4px 18px}
+.nav .links{padding:2px}
+.nav .logo{font:400 28px "Bowlby One",sans-serif;text-decoration:none;letter-spacing:.01em}
+.nav .links{margin-left:auto;display:flex;gap:4px}
+.nav .links a{text-decoration:none;font-weight:700;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:640px){.nav .links a:not(:last-child){display:none}}
+</style>
+<div class="cursor" id="cursor"></div>
+<nav class="nav"><a class="logo" href="#top">OOZE</a><div class="links"><a href="#build">The build</a><a href="#menu">Menu</a><a href="#find">Find us</a><a href="#order">Order</a></div></nav>
+
+<style>
+.hero{height:100svh;position:relative;overflow:hidden;display:grid;place-items:center;background:var(--mus)}
+.hero h1{position:absolute;inset:auto 0 3vh;text-align:center;font-size:clamp(110px,31vw,520px);color:var(--ket);letter-spacing:-.02em;line-height:.8;z-index:1}
+.hero h1 .ch{display:inline-block;will-change:transform}
+.burgerwrap{position:relative;z-index:2;width:min(88vw,620px);aspect-ratio:1;margin-top:-6vh}
+.burgerwrap svg{width:100%;height:100%;overflow:visible}
+.lbl{font:700 15px Archivo,sans-serif;fill:var(--char)}
+.lbl-line{stroke:var(--char);stroke-width:1.5}
+@media(max-width:640px){.lb{display:none}}
+.heroui{position:absolute;inset:0;z-index:3;pointer-events:none}.heroui a{pointer-events:auto}
+.tag{position:absolute;z-index:3;top:clamp(84px,14vh,130px);left:max(4vw,16px);max-width:30ch;font-weight:500;font-size:clamp(16px,1.6vw,19px)}
+.tag b{display:block;font:400 clamp(22px,2.4vw,30px)/1 "Bowlby One",sans-serif;margin-bottom:8px}
+.scrollhint{position:absolute;z-index:3;right:max(4vw,16px);top:clamp(84px,14vh,130px);font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px}
+.scrollhint i{width:26px;height:42px;border:2px solid var(--char);border-radius:14px;position:relative}
+.scrollhint i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--char);animation:wheel 1.6s infinite}
+@keyframes wheel{60%{transform:translateY(12px);opacity:0}}
+@media(max-width:640px){.scrollhint{display:none}.tag{max-width:24ch}}
+</style>
+<header class="hero" id="top">
+  <div class="heroui"><p class="tag"><b>Smashed thin. Cheese before the flip.</b>Double smash burgers off a 260° plate in Cairo since this week.</p>
+  <div class="scrollhint" aria-hidden="true"><i></i>Scroll to take it apart</div></div>
+  <h1 id="bigword" aria-label="OOZE"><span class="ch">O</span><span class="ch">O</span><span class="ch">Z</span><span class="ch">E</span></h1>
+  <div class="burgerwrap" id="build">
+  <svg viewBox="0 0 600 600" role="img" aria-label="A double smash burger: sesame bun, lettuce, tomato, melted cheddar, two crisp patties, sauce and the bottom bun">
+    <defs>
+      <radialGradient id="bunG" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="#f6c06b"/><stop offset=".6" stop-color="#e8a04a"/><stop offset="1" stop-color="#b8692a"/></radialGradient>
+      <linearGradient id="pattyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3415"/><stop offset="1" stop-color="#3a1a08"/></linearGradient>
+      <g id="burger">
+        <ellipse cx="300" cy="470" rx="230" ry="26" fill="#000" opacity=".18" class="shadow"/>
+        <g class="L" data-y="190" data-l="Brioche bun, toasted in butter"><path d="M108 430 h384 c0 36 -40 50 -192 50 s-192 -14 -192 -50z" fill="url(#bunG)"/><path d="M112 430 h376" stroke="#fbe2b0" stroke-width="6" stroke-linecap="round"/></g>
+        <g class="L" data-y="130" data-l="House sauce, a lot of it"><path d="M118 420 q30 22 60 4 q34 24 70 2 q40 22 76 0 q36 22 74 2 q30 20 64 -6 v-14 h-344z" style="fill:var(--sauce,#f28c28)"/></g>
+        <g class="L" data-y="70" data-l="Patty two, smashed thin"><rect x="104" y="372" width="392" height="44" rx="22" fill="url(#pattyG)"/><path d="M104 392 q20 -10 40 2 q20 -12 40 0 q22 -10 44 2 q22 -12 44 0 q22 -10 44 2 q22 -12 44 0 q22 -10 44 2 q22 -12 44 0 q20 -8 40 4" stroke="#8a4a1f" stroke-width="5" fill="none" opacity=".7"/></g>
+        <g class="L" data-y="20" data-l="Cheddar, melted on the plate"><path d="M96 362 h408 l-20 18 l-10 30 l-12 -28 l-60 4 l-14 44 l-16 -44 l-80 2 l-12 36 l-14 -36 l-90 -2 l-10 26 l-12 -28 l-40 -4z" style="fill:var(--cheese,#ffb703)"/></g>
+        <g class="L" data-y="-30" data-l="Patty one, lacy crisp edges"><rect x="100" y="318" width="400" height="48" rx="24" fill="url(#pattyG)"/><path d="M100 338 q20 -10 40 2 q20 -12 40 0 q22 -10 44 2 q22 -12 44 0 q22 -10 44 2 q22 -12 44 0 q22 -10 44 2 q22 -12 44 0 q20 -8 44 4" stroke="#8a4a1f" stroke-width="5" fill="none" opacity=".7"/></g>
+        <g class="L" data-y="-85" data-l="Tomato, sliced to order"><ellipse cx="220" cy="306" rx="96" ry="18" fill="#d8301f"/><ellipse cx="380" cy="306" rx="96" ry="18" fill="#e3401f"/><ellipse cx="220" cy="302" rx="70" ry="10" fill="#f25a3c"/><ellipse cx="380" cy="302" rx="70" ry="10" fill="#f56a46"/></g>
+        <g class="L" data-y="-140" data-l="Iceberg, cold and crunchy"><path d="M92 292 q24 -26 48 -4 q24 -24 48 -2 q26 -26 52 -2 q26 -24 52 -2 q26 -26 52 -2 q26 -24 52 -2 q24 -24 48 0 q20 -20 40 8 q-10 10 -30 6 h-336 q-22 4 -26 0z" style="fill:var(--leaf,#6b9a2e)"/><path d="M110 288 q30 -12 60 0 q30 -12 60 0 q30 -12 60 0 q30 -12 60 0 q30 -12 60 0 q30 -12 60 0" stroke="#9cc95a" stroke-width="4" fill="none"/></g>
+        <g class="L" data-y="-220" data-l="Sesame bun, steamed on top"><path d="M104 286 c0 -120 86 -176 196 -176 s196 56 196 176 q0 12 -14 12 h-364 q-18 0 -18 -12z" fill="url(#bunG)"/><path d="M150 180 q60 -50 120 -54" stroke="#fbe2b0" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7"/>
+          <g fill="#fff3d6"><ellipse cx="230" cy="168" rx="8" ry="4" transform="rotate(-20 230 168)"/><ellipse cx="300" cy="150" rx="8" ry="4"/><ellipse cx="370" cy="170" rx="8" ry="4" transform="rotate(20 370 170)"/><ellipse cx="190" cy="214" rx="8" ry="4" transform="rotate(-30 190 214)"/><ellipse cx="270" cy="200" rx="8" ry="4" transform="rotate(10 270 200)"/><ellipse cx="340" cy="210" rx="8" ry="4" transform="rotate(-10 340 210)"/><ellipse cx="410" cy="216" rx="8" ry="4" transform="rotate(30 410 216)"/><ellipse cx="240" cy="246" rx="8" ry="4" transform="rotate(15 240 246)"/><ellipse cx="320" cy="250" rx="8" ry="4"/><ellipse cx="390" cy="252" rx="8" ry="4" transform="rotate(-15 390 252)"/></g></g>
+      </g>
+    </defs>
+    <g id="mainBurger"></g>
+    
+  </svg>
+  </div>
+</header>
+
+<style>
+.marq{background:var(--ket);color:var(--mus);padding:18px 0;transform:rotate(-3deg) scale(1.06);margin:-10px 0;position:relative;z-index:4;overflow:hidden}
+.marq.b{background:var(--char);transform:rotate(2deg) scale(1.06);margin-top:-30px}
+.track{display:flex;width:max-content;font:400 clamp(20px,2vw,96px)/1 "Bowlby One",sans-serif;white-space:nowrap}
+.track span{padding-right:.5em}
+.track span::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:currentColor;margin-left:.5em;vertical-align:.18em}
+</style>
+<div aria-hidden="true">
+  <div class="marq"><div class="track" data-dir="-1"></div></div>
+  <div class="marq b"><div class="track" data-dir="1"></div></div>
+</div>
+
+<style>
+.manifesto{background:var(--paper);padding:clamp(100px,14vw,200px) max(5vw,16px)}
+.manifesto p{max-width:1100px;margin:0 auto;font:400 clamp(30px,4.6vw,66px)/1.12 "Bowlby One",sans-serif;color:var(--char)}
+.manifesto .w{opacity:.14}
+.js-off .manifesto .w{opacity:1}
+</style>
+<section class="manifesto" aria-label="How we cook">
+  <p id="fill">Two thin patties, pressed hard into a screaming hot plate until the edges go lacy and crisp. Cheddar goes on before the flip. A soft bun, a lot of sauce, nothing that gets in the way. That's the whole trick.</p>
+</section>
+
+<style>
+.menu{background:var(--char);color:var(--paper);overflow:hidden}
+.menu .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding:clamp(70px,9vw,120px) max(5vw,16px) 28px}
+.menu h2{font-size:clamp(56px,10vw,150px);color:var(--mus)}
+.menu .head p{max-width:34ch;margin:0;color:#e8d6b6}
+.note{font-size:14px;opacity:.75}
+.rail{display:flex;gap:clamp(16px,2vw,28px);padding:0 max(5vw,16px) clamp(60px,8vw,100px);width:max-content}
+.card{flex:none;width:clamp(290px,34vw,440px);border-radius:32px;padding:26px 26px 28px;background:var(--bg);color:var(--fg,var(--char));display:flex;flex-direction:column;min-height:min(70vh,560px)}
+.card svg{width:100%;flex:1;min-height:200px;overflow:visible;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.card:hover svg{transform:rotate(-6deg) scale(1.06)}
+.card h3{font-size:clamp(30px,3vw,40px);margin-top:8px}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card .pr{font:700 20px Archivo,system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card p{margin:8px 0 0;font-size:16px;opacity:.85}
+@media(max-width:760px){.rail{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.card{scroll-snap-align:center;width:82vw;min-height:480px}}
+</style>
+<section class="menu" id="menu">
+  <div class="head"><h2>The menu</h2><div><p>Five burgers, all double smash. Fries are crinkle cut and come with everything.</p><p class="note">Sample menu and prices in EGP for this concept.</p></div></div>
+  <div class="rail" id="rail"></div>
+</section>
+
+<style>
+.find{background:var(--mus);padding:clamp(80px,10vw,140px) max(5vw,16px)}
+.find h2{font-size:clamp(56px,10vw,150px);color:var(--ket);margin-bottom:28px}
+.loc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 24px;padding:26px 0;border-top:3px solid var(--char);position:relative;overflow:hidden;text-decoration:none}
+.loc:last-child{border-bottom:3px solid var(--char)}
+.loc::before{content:"";position:absolute;inset:0;background:var(--char);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:0}
+.loc:hover::before,.loc:focus-visible::before{transform:none}
+.loc>*{position:relative;z-index:1;transition:color .3s}
+.loc:hover>*,.loc:focus-visible>*{color:var(--mus)}
+.loc h3{font-size:clamp(36px,6vw,84px)}
+.loc span{font-weight:700;text-align:right;white-space:nowrap}
+.loc small{grid-column:1/-1;font-size:16px}
+</style>
+<section class="find" id="find">
+  <h2>Find us</h2>
+  <div id="locs"></div>
+  <p class="note" style="margin-top:18px">Branches and hours are sample content.</p>
+</section>
+
+<style>
+.finale{height:100svh;background:var(--ket);color:var(--mus);display:grid;place-items:center;text-align:center;overflow:hidden;position:relative}
+.finale h2{font-size:clamp(80px,19vw,300px);line-height:.85}
+.finale p{font-size:clamp(18px,2vw,22px);margin:22px 0 28px;color:#ffe6a6}
+.finale .btn{background:var(--mus);color:var(--char);font-size:19px;min-height:64px;padding:0 40px}
+.mag{display:inline-block}
+footer{background:var(--char);color:#e8d6b6;padding:36px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;font-size:15px}
+footer b{font:400 26px "Bowlby One",sans-serif;color:var(--mus)}
+</style>
+<section class="finale" id="order">
+  <div class="fin-in">
+    <h2 id="hungry">Hungry yet?</h2>
+    <p>Order for pickup or delivery across Cairo, 1 pm until 2 am.</p>
+    <span class="mag" id="mag"><a class="btn" href="#menu">Pick your burger</a></span>
+  </div>
+</section>
+<footer><b>OOZE</b><span>Smash burgers, Cairo. A restaurant concept.</span><a href="#top">Back to the top</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- content ---- */
+const burgers=[
+ ["The Ooze","Two patties, double cheddar, house sauce, pickles, onion.",285,{bg:"#ffc21a"}],
+ ["Hot Honey","Crisp chicken thigh, chilli honey, slaw, garlic mayo.",310,{bg:"#e3261b",fg:"#fff8e7",sauce:"#ff5a1f"}],
+ ["Mushroom Swiss","Smash patties, swiss, mushrooms in butter, thyme.",330,{bg:"#fff8e7",cheese:"#f5e6b8",sauce:"#8a5a33"}],
+ ["Pickle Party","Fried pickles, dill mayo, American cheese, more pickles.",295,{bg:"#6b9a2e",fg:"#fff8e7",sauce:"#cfe39a",leaf:"#3f6a1a"}],
+ ["Green Smash","Falafel smash patty, tahini, rocca, pickled turnip.",240,{bg:"#f28c28",cheese:"#fff3d6",sauce:"#e7d3a8"}]
+];
+const locs=[["Zamalek","26th of July St.","1 pm – 2 am"],["Maadi","Road 9","1 pm – 2 am"],["New Cairo","90th Street","1 pm – 3 am"],["Sheikh Zayed","Arkan strip","2 pm – 2 am"]];
+
+$("#mainBurger").innerHTML=$("#burger").innerHTML;
+$("#rail").innerHTML=burgers.map(([n,d,p,c])=>`<article class="card" style="--bg:${c.bg};${c.fg?`--fg:${c.fg};`:""}${c.sauce?`--sauce:${c.sauce};`:""}${c.cheese?`--cheese:${c.cheese};`:""}${c.leaf?`--leaf:${c.leaf};`:""}"><svg viewBox="60 90 480 410" aria-hidden="true"><use href="#burger"/></svg><div class="row"><h3>${esc(n)}</h3><span class="pr">${p} EGP</span></div><p>${esc(d)}</p></article>`).join("");
+$("#locs").innerHTML=locs.map(([a,b,h])=>`<a class="loc" href="#order"><h3>${esc(a)}</h3><span>${esc(h)}</span><small>${esc(b)}</small></a>`).join("");
+const words=["Smashed thin","Cheese before the flip","Lacy edges","Sauce on everything","Open till 2 am"];
+$$(".track").forEach(t=>{const one=words.map(w=>`<span>${w}</span>`).join("");t.innerHTML=one+one+one+one});
+const fill=$("#fill");fill.innerHTML=fill.textContent.split(" ").map(w=>`<span class="w">${esc(w)}</span>`).join(" ");
+
+/* labels beside exploded layers */
+const layers=$$("#mainBurger .L");
+layers.forEach((l,i)=>{const bb=l.getBBox(),y=bb.y+bb.height/2,left=i%2===0;const x1=left?bb.x-6:bb.x+bb.width+6,x2=left?bb.x-60:bb.x+bb.width+60;l.insertAdjacentHTML("beforeend",`<g class="lb" opacity="0"><line class="lbl-line" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><text class="lbl" x="${left?x2-8:x2+8}" y="${y+5}" text-anchor="${left?"end":"start"}">${esc(l.dataset.l)}</text></g>`)});
+
+if(!window.gsap||!window.ScrollTrigger){document.documentElement.classList.add("js-off");$("#loader").remove();}
+else{
+gsap.registerPlugin(ScrollTrigger);
+let lenis=null;
+if(window.Lenis&&!reduce){lenis=new Lenis({lerp:.1});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+$$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=$(a.getAttribute("href"));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{offset:-10}):t.scrollIntoView({behavior:reduce?"auto":"smooth"})}));
+
+/* loader → intro */
+const chars=$$("#bigword .ch");
+gsap.set(chars,{yPercent:110});gsap.set("#mainBurger",{scale:.6,rotate:-14,opacity:0,transformOrigin:"50% 60%"});
+gsap.set([".tag",".scrollhint"],{opacity:0,y:20});
+const cnt={v:0};lenis&&lenis.stop();
+const intro=gsap.timeline({paused:true})
+ .to(chars,{yPercent:0,duration:1,ease:"expo.out",stagger:.08})
+ .to("#mainBurger",{scale:1,rotate:0,opacity:1,duration:1.2,ease:"back.out(1.6)"},"-=.8")
+ .to([".tag",".scrollhint"],{opacity:1,y:0,duration:.6,stagger:.1},"-=.6");
+gsap.timeline({onComplete:()=>{$("#loader").remove();lenis&&lenis.start();intro.play();}})
+ .to(cnt,{v:100,duration:reduce?.2:1.6,ease:"power2.inOut",onUpdate:()=>$("#count").textContent=Math.round(cnt.v)})
+ .to("#loader",{clipPath:"inset(0 0 100% 0)",duration:.8,ease:"expo.inOut"});
+
+/* explode the burger while pinned */
+if(!reduce){
+ const tl=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"+=170%",pin:true,scrub:1}});
+ tl.to("#bigword",{yPercent:-12,opacity:.15,duration:.6},0)
+   .to(".heroui",{opacity:0,duration:.2},0)
+   .to("#mainBurger .shadow",{opacity:0,duration:.3},0)
+   .to(".burgerwrap",{scale:.78,y:"4vh",duration:1},0);
+ layers.forEach((l,i)=>tl.to(l,{y:Number(l.dataset.y)*.85,x:(i%2?-1:1)*8,rotate:(i%2?-2:2),transformOrigin:"50% 50%",duration:1,ease:"power2.inOut"},0.1));
+ tl.to(".lb",{opacity:1,duration:.3,stagger:.05},.7).to({},{duration:.4});
+}
+
+/* marquee driven by scroll velocity */
+$$(".track").forEach(t=>{
+ const dir=+t.dataset.dir;let x=dir<0?0:-50,boost=0;
+ ScrollTrigger.create({onUpdate:s=>{boost=gsap.utils.clamp(-8,8,s.getVelocity()/300)}});
+ gsap.ticker.add(()=>{if(reduce)return;boost*=.92;x+=dir*(.04+Math.abs(boost)*.08)*(boost<0?-1:1);if(x<=-50)x+=25;if(x>0)x-=25;t.style.transform=`translateX(${x}%)`});
+});
+
+/* manifesto word fill */
+gsap.to("#fill .w",{opacity:1,stagger:.1,ease:"none",scrollTrigger:{trigger:".manifesto",start:"top 70%",end:"bottom 75%",scrub:true}});
+
+/* horizontal menu */
+ScrollTrigger.matchMedia({
+ "(min-width:761px)":()=>{
+  const rail=$("#rail");
+  const dist=()=>rail.scrollWidth-innerWidth;
+  gsap.to(rail,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:".menu",start:"20% top",end:()=>"+="+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
+ }
+});
+gsap.from(".menu h2",{yPercent:60,opacity:0,duration:1,ease:"expo.out",scrollTrigger:{trigger:".menu",start:"top 75%"}});
+
+/* locations stagger in */
+gsap.from(".loc",{y:60,opacity:0,stagger:.12,duration:.9,ease:"expo.out",scrollTrigger:{trigger:"#locs",start:"top 80%"}});
+
+/* finale zoom */
+gsap.fromTo("#hungry",{scale:.35,rotate:-8},{scale:1,rotate:0,ease:"none",scrollTrigger:{trigger:".finale",start:"top bottom",end:"center center",scrub:true}});
+
+/* magnetic button + cursor */
+const mag=$("#mag");
+mag.addEventListener("mousemove",e=>{const r=mag.getBoundingClientRect();gsap.to(mag,{x:(e.clientX-r.left-r.width/2)*.35,y:(e.clientY-r.top-r.height/2)*.35,duration:.4})});
+mag.addEventListener("mouseleave",()=>gsap.to(mag,{x:0,y:0,duration:.7,ease:"elastic.out(1,.4)"}));
+const cur=$("#cursor"),qx=gsap.quickTo(cur,"x",{duration:.25}),qy=gsap.quickTo(cur,"y",{duration:.25});
+addEventListener("mousemove",e=>{cur.style.opacity=1;qx(e.clientX);qy(e.clientY)});
+$$("a,button,.card").forEach(el=>{el.addEventListener("mouseenter",()=>cur.classList.add("big"));el.addEventListener("mouseleave",()=>cur.classList.remove("big"))});
+addEventListener("load",()=>ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>
