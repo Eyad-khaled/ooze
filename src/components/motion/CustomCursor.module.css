@@ -1,0 +1,64 @@
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--ketchup);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  display: none;
+  place-items: center;
+  transition:
+    width 0.3s var(--ease-out),
+    height 0.3s var(--ease-out),
+    margin 0.3s var(--ease-out),
+    opacity 0.3s,
+    background-color 0.3s;
+}
+
+.cursor[data-visible] {
+  opacity: 1;
+}
+
+.cursor[data-mode="hover"] {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  opacity: 0.55;
+}
+
+.cursor[data-mode="label"] {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  mix-blend-mode: normal;
+  background: var(--char);
+}
+
+.cursor span {
+  color: var(--mustard);
+  font: 700 14px/1 var(--font-body);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.cursor[data-mode="label"] span {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    display: none;
+  }
+}

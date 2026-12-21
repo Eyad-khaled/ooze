@@ -1,0 +1,37 @@
+.section {
+  overflow: hidden;
+}
+
+.viewport {
+  overflow: visible;
+}
+
+.rail {
+  display: flex;
+  gap: clamp(16px, 2vw, 28px);
+  width: max-content;
+  padding: 0 var(--gutter) clamp(56px, 7vw, 96px);
+}
+
+.rail > * {
+  flex: none;
+  width: clamp(300px, 32vw, 440px);
+}
+
+@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .rail {
+    padding-bottom: 56px;
+  }
+
+  .rail > * {
+    width: min(82vw, 380px);
+    scroll-snap-align: center;
+  }
+}

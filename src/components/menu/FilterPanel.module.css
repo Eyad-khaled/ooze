@@ -1,0 +1,234 @@
+.sidebar {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  display: grid;
+  gap: 28px;
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.group legend {
+  margin-bottom: 10px;
+  font: 400 var(--step-1) / 1 var(--font-display);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.check input {
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px var(--char);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.25s var(--ease-spring);
+}
+
+.check input::after {
+  content: "";
+  width: 12px;
+  height: 7px;
+  border: solid var(--mustard);
+  border-width: 0 0 3px 3px;
+  transform: rotate(-45deg) translate(1px, -1px) scale(0);
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.check input:checked {
+  background: var(--char);
+}
+
+.check input:checked::after {
+  transform: rotate(-45deg) translate(1px, -1px) scale(1);
+}
+
+.check input:active {
+  transform: scale(0.88);
+}
+
+.count {
+  margin-left: auto;
+  opacity: 0.55;
+  font-size: 14px;
+}
+
+.priceValue {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.range {
+  position: relative;
+  height: 32px;
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 3px;
+  background: rgb(43 20 7 / 0.2);
+}
+
+.track span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: var(--char);
+}
+
+.range input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+}
+
+.range input::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ketchup);
+  box-shadow: 0 0 0 3px var(--char);
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.range input::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ketchup);
+  border: 3px solid var(--char);
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.range input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--ketchup);
+  outline-offset: 3px;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.presets button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--char);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.presets button[aria-pressed="true"] {
+  background: var(--char);
+  color: var(--mustard);
+}
+
+/* ---------- mobile sheet ---------- */
+
+.dialog {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 88svh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--char);
+}
+
+.dialog::backdrop {
+  background: rgb(43 20 7 / 0.55);
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  max-height: 88svh;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--paper);
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 22px 10px;
+}
+
+.sheetHead h2 {
+  font-size: var(--step-3);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--char);
+  color: var(--mustard);
+}
+
+.close svg {
+  width: 18px;
+}
+
+.sheetBody {
+  display: grid;
+  gap: 24px;
+  padding: 10px 22px 22px;
+  overflow-y: auto;
+}
+
+.sheetFoot {
+  padding: 14px 22px 22px;
+  border-top: 2px solid rgb(43 20 7 / 0.12);
+}
+
+.sheetFoot :global(.btn) {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    display: none;
+  }
+}

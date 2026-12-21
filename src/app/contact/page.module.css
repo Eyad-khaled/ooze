@@ -1,0 +1,169 @@
+.sectionTitle {
+  font-size: var(--step-4);
+  line-height: 0.9;
+}
+
+/* ---------- Shops ---------- */
+
+.shops {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(72px, 9vw, 120px) var(--gutter);
+}
+
+.shopsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.mapWrap {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  align-self: start;
+}
+
+.branches {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.branch {
+  padding: 26px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--char);
+  color: var(--paper);
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+  transition: box-shadow 0.3s var(--ease-out);
+}
+
+.branch:target {
+  box-shadow: 0 0 0 5px var(--ketchup);
+}
+
+.branch h3 {
+  margin: 0 0 6px;
+  font-size: var(--step-2);
+  color: var(--mustard);
+}
+
+.branch p {
+  margin: 0;
+  color: var(--cream-muted);
+}
+
+.branchActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 18px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Info ---------- */
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px);
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 96px) var(--gutter);
+  border-top: 3px solid var(--char);
+}
+
+.infoTitle {
+  margin: 0 0 18px;
+  font-size: var(--step-2);
+}
+
+.details {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+
+.details dt {
+  font-size: var(--step--1);
+}
+
+.details dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  font-size: var(--step-1);
+}
+
+.details a,
+.socials a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.small {
+  margin: 12px 0 0;
+  font-size: var(--step--1);
+}
+
+.socials {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.socials a {
+  display: grid;
+  font-weight: 700;
+  font-size: var(--step-1);
+}
+
+.socials small {
+  font-weight: 400;
+  font-size: var(--step--1);
+}
+
+/* ---------- Write ---------- */
+
+.write {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 5vw, 80px);
+  padding: clamp(72px, 9vw, 120px) var(--gutter);
+  background: var(--orange);
+  scroll-margin-top: var(--nav-h);
+}
+
+.writeIntro p {
+  max-width: 36ch;
+  font-size: var(--step-1);
+}
+
+@media (max-width: 960px) {
+  .shopsGrid,
+  .write {
+    grid-template-columns: 1fr;
+  }
+
+  .mapWrap {
+    position: static;
+  }
+
+  .info {
+    grid-template-columns: 1fr;
+  }
+}

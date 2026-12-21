@@ -1,0 +1,126 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(80px, 10vw, 140px) var(--gutter);
+}
+
+.stageWrap {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  align-self: start;
+  display: grid;
+  place-items: center;
+  height: calc(100svh - var(--nav-h) - 48px);
+  border-radius: var(--radius-xl);
+  background: var(--orange);
+  overflow: hidden;
+}
+
+.stage {
+  width: min(100%, 560px);
+  height: auto;
+}
+
+.copy {
+  padding-top: clamp(16px, 4svh, 48px);
+}
+
+.title {
+  font-size: var(--step-4);
+  line-height: 0.9;
+  max-width: 9ch;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 20px;
+  align-content: center;
+  min-height: 70svh;
+  opacity: 0.3;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.step[data-active] {
+  opacity: 1;
+}
+
+.number {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--char);
+  color: var(--mustard);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+}
+
+.step h3 {
+  margin: 6px 0 8px;
+  font-size: var(--step-3);
+  line-height: 1;
+}
+
+.step p {
+  max-width: 40ch;
+  margin: 0;
+  font-size: var(--step-1);
+}
+
+/* Before JS runs (and if it never does) every step reads at full strength */
+html:not(.js) .step {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .section {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .stageWrap {
+    top: calc(var(--nav-h) + 8px);
+    z-index: 1;
+    height: 38svh;
+    border-radius: var(--radius-lg);
+    /* Mask the steps as they scroll up behind the stage */
+    box-shadow: 0 calc(-1 * var(--nav-h) - 16px) 0 0 var(--mustard);
+  }
+
+  .stage {
+    width: auto;
+    height: 92%;
+  }
+
+  .copy {
+    display: contents;
+  }
+
+  .title {
+    order: -1;
+    margin-bottom: 24px;
+  }
+
+  .step {
+    min-height: 60svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    min-height: 0;
+    padding: 28px 0;
+  }
+}

@@ -1,0 +1,103 @@
+.configurator {
+  display: grid;
+  gap: 22px;
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  font: 400 var(--step-1) / 1 var(--font-display);
+}
+
+.group legend span {
+  font: 600 14px var(--font-body);
+  opacity: 0.65;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.25s var(--ease-spring);
+}
+
+.option:active {
+  transform: scale(0.95);
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.option:has(input:focus-visible) {
+  outline: 3px solid var(--ketchup);
+  outline-offset: 3px;
+}
+
+.option:has(input:disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.option[data-checked] {
+  background: var(--char);
+  color: var(--mustard);
+  box-shadow: inset 0 0 0 2px var(--char);
+}
+
+.optionPrice {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.add {
+  flex: 1;
+  justify-content: space-between;
+  min-width: 240px;
+}
+
+.add[data-added] {
+  --btn-bg: var(--pickle);
+  --btn-fg: var(--paper);
+  justify-content: center;
+}
+
+.each {
+  margin: -10px 0 0;
+  font-size: var(--step--1);
+  opacity: 0.7;
+}

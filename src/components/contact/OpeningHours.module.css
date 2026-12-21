@@ -1,0 +1,63 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--char);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.badge[data-pending] {
+  width: 240px;
+  opacity: 0.25;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ketchup);
+}
+
+.badge[data-open] .dot {
+  background: #7fd34e;
+  box-shadow: 0 0 0 4px rgb(127 211 78 / 0.25);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 10px 0;
+  border-bottom: 2px solid rgb(43 20 7 / 0.12);
+  text-align: left;
+}
+
+.table th {
+  font-weight: 400;
+}
+
+.table td {
+  text-align: right;
+}
+
+.table tr[data-today] th,
+.table tr[data-today] td {
+  font-weight: 700;
+}
+
+.table tr[data-today] th::after {
+  content: "Today";
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--char);
+  color: var(--mustard);
+  font-size: var(--step--1);
+}

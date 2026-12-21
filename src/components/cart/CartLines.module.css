@@ -1,0 +1,119 @@
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 2px solid rgb(43 20 7 / 0.12);
+}
+
+.thumb {
+  width: 76px;
+  height: 76px;
+  border-radius: var(--radius-md);
+  padding: 6px;
+}
+
+.name {
+  font: 400 var(--step-1) / 1 var(--font-display);
+  text-decoration: none;
+}
+
+.name:hover {
+  text-decoration: underline;
+}
+
+.details,
+.unit {
+  margin: 4px 0 0;
+  font-size: var(--step--1);
+  opacity: 0.75;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.remove {
+  border: 0;
+  background: none;
+  padding: 10px 4px;
+  font-size: var(--step--1);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.total {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.totals {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.totals dt,
+.totals dd {
+  margin: 0;
+}
+
+.grand {
+  padding-top: 10px;
+  border-top: 2px solid currentColor;
+  font: 400 var(--step-2) / 1 var(--font-display);
+}
+
+.gap dd {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  font-size: var(--step--1);
+}
+
+.meter {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: rgb(43 20 7 / 0.14);
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--pickle);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+
+@media (max-width: 420px) {
+  .line {
+    grid-template-columns: 60px 1fr;
+  }
+  .thumb {
+    width: 60px;
+    height: 60px;
+  }
+  .total {
+    grid-column: 2;
+  }
+}

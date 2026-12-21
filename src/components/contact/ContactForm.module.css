@@ -1,0 +1,129 @@
+.form {
+  display: grid;
+  gap: 22px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.field label {
+  font-weight: 700;
+}
+
+.optional {
+  margin-left: 6px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid var(--char);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  color: var(--char);
+  font: inherit;
+  transition: box-shadow 0.2s var(--ease-out);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 160px;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--orange);
+}
+
+.field [aria-invalid] {
+  border-color: var(--ketchup);
+  box-shadow: 0 0 0 2px var(--ketchup);
+}
+
+.error {
+  margin: 0;
+  color: var(--char);
+  font-weight: 700;
+  font-size: var(--step--1);
+}
+
+.messageMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.count {
+  margin-left: auto;
+  font-size: var(--step--1);
+  opacity: 0.7;
+}
+
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.note {
+  max-width: 40ch;
+  margin: 0;
+  font-size: var(--step--1);
+}
+
+.checked {
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: var(--radius-xl);
+  background: var(--paper);
+}
+
+.checkedTitle {
+  margin: 0 0 12px;
+  font: 400 var(--step-2) / 1.05 var(--font-display);
+}
+
+.checked p {
+  max-width: 52ch;
+}
+
+.checkedActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.edit {
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

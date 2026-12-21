@@ -1,0 +1,44 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 10px 0 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--char);
+  color: var(--mustard);
+  font-weight: 700;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.button:active {
+  transform: scale(0.96);
+}
+
+.count {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--ketchup);
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.3s;
+}
+
+.count[data-empty] {
+  background: rgb(255 194 26 / 0.18);
+  color: var(--mustard);
+}
+
+@media (max-width: 420px) {
+  .label {
+    display: none;
+  }
+  .button {
+    padding-left: 14px;
+  }
+}

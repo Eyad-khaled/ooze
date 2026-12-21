@@ -1,0 +1,75 @@
+.map {
+  position: relative;
+  aspect-ratio: 10 / 7;
+  border-radius: var(--radius-xl);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.sketch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.river {
+  fill: #4b9fc4;
+  font: 400 28px var(--font-display);
+}
+
+.pins {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pins li {
+  position: absolute;
+  translate: -12px -100%;
+}
+
+.pin {
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+  transition: scale 0.3s var(--ease-spring);
+  transform-origin: 12px 100%;
+}
+
+.pin[data-label="left"] {
+  flex-direction: row-reverse;
+  translate: calc(-100% + 26px) 0;
+  transform-origin: calc(100% - 12px) 100%;
+}
+
+.pin svg {
+  width: 26px;
+  height: 34px;
+  flex: none;
+}
+
+.pin span {
+  margin-bottom: 14px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--char);
+  color: var(--mustard);
+  font-size: var(--step--1);
+  white-space: nowrap;
+}
+
+.pin:hover,
+.pin:focus-visible {
+  scale: 1.12;
+}
+
+@media (max-width: 640px) {
+  .pin span {
+    font-size: 12px;
+  }
+}

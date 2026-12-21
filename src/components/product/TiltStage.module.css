@@ -1,0 +1,29 @@
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  perspective: 900px;
+}
+
+.plate {
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 0 0 14px rgb(255 255 255 / 0.12);
+}
+
+.art {
+  position: relative;
+  width: 88%;
+  transform-style: preserve-3d;
+}
+
+.art svg {
+  width: 100%;
+  overflow: visible;
+}

@@ -1,0 +1,37 @@
+.collage {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.item {
+  position: absolute;
+  width: 66%;
+  transition: transform 0.8s var(--ease-spring);
+}
+
+.item[data-index="0"] {
+  left: 17%;
+  top: 22%;
+  z-index: 3;
+  width: 72%;
+}
+
+.item[data-index="1"] {
+  left: -4%;
+  top: -2%;
+  transform: rotate(-12deg);
+}
+
+.item[data-index="2"] {
+  right: -6%;
+  top: 0;
+  transform: rotate(10deg);
+}
+
+.collage:hover .item[data-index="1"] {
+  transform: rotate(-20deg) translate(-6%, -4%);
+}
+
+.collage:hover .item[data-index="2"] {
+  transform: rotate(18deg) translate(6%, -4%);
+}
