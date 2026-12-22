@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { IngredientTrail } from "@/components/motion/IngredientTrail";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import "./globals.css";
 
 const bowlby = Bowlby_One({ weight: "400", subsets: ["latin"], variable: "--font-bowlby", display: "swap" });
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <CartFlight />
         <CustomCursor />
         <IngredientTrail />
+        <SmoothScroll />
       </body>
     </html>
   );

@@ -55,6 +55,7 @@ To add a burger, add an entry to `src/data/products.ts`. Its page, card, illustr
 
 ## Motion
 
+- Scrolling is smoothed by [Lenis](https://lenis.darkroom.engineering/) (`components/motion/SmoothScroll.tsx`), driven by GSAP's ticker so ScrollTrigger stays in step. Touch, reduced motion and everything inside a `<dialog>` keep native scrolling, and the page holds still while the bag, filter sheet or mobile menu is open.
 - Pages are Server Components. Sections opt into animation with `data-reveal="split | rise | stagger | clip | fill | parallax | zoom | spin | circle"`. One client `MotionScope` per page turns those attributes into GSAP tweens after hydration, and reverts them all when you leave the page.
 - The hero breakdown, horizontal rails, smash sequence, cart drawer and Flip menu grid use `useGSAP`, so their cleanup is automatic.
 - The ingredient trail and custom cursor only run with a mouse and never re-render React.
